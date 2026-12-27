@@ -1,0 +1,7 @@
+menu_item :main :ReadStats - Check :cmd_output :9000:/bin/sh /mnt/onboard/.adds/readstats/trial.sh check
+menu_item :reader :ReadStats - Start :cmd_output :3000:quiet:/bin/sh /mnt/onboard/.adds/readstats/trial.sh preflight
+chain_success :cmd_spawn :quiet:/bin/sh /mnt/onboard/.adds/readstats/trial.sh start
+chain_failure :cmd_output :9000:/bin/sh /mnt/onboard/.adds/readstats/trial.sh blocked
+menu_item :reader :ReadStats - Save :cmd_output :9000:/bin/sh /mnt/onboard/.adds/readstats/trial.sh save
+menu_item :main :ReadStats - Save :cmd_output :9000:/bin/sh /mnt/onboard/.adds/readstats/trial.sh save
+menu_item :main :ReadStats - Backup :cmd_output :9000:/bin/sh /mnt/onboard/.adds/readstats/backup.sh

@@ -1,0 +1,6 @@
+menu_item :main :ReadStats - Enable Auto :cmd_output :3000:quiet:/bin/sh /mnt/onboard/.adds/readstats/trial.sh preflight
+chain_success :cmd_spawn :quiet:/bin/sh /mnt/onboard/.adds/readstats/auto.sh enable
+chain_failure :cmd_output :9000:/bin/sh /mnt/onboard/.adds/readstats/trial.sh blocked
+menu_item :main :ReadStats - Auto Status :cmd_output :3000:/bin/sh /mnt/onboard/.adds/readstats/auto.sh status
+menu_item :reader :ReadStats - Auto Status :cmd_output :3000:/bin/sh /mnt/onboard/.adds/readstats/auto.sh status
+menu_item :main :ReadStats - Disable Auto :cmd_output :3000:/bin/sh /mnt/onboard/.adds/readstats/auto.sh disable

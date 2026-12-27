@@ -1,0 +1,33 @@
+name: Rust
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup component add clippy rustfmt
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: python3 -B probe/test_auto.py
+      - run: python3 -B probe/test_wifi.py
+      - run: sh probe/test.sh
+      - run: dbus-run-session -- cargo test --locked --test system_bus -- --ignored
+  armv7:
+    runs-on: ubuntu-latest
+    env:
+      CARGO_TARGET_ARMV7_UNKNOWN_LINUX_MUSLEABIHF_LINKER: arm-linux-gnueabihf-gcc
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add armv7-unknown-linux-musleabihf
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-linux-gnueabihf
+      - run: cargo build --locked --release --target armv7-unknown-linux-musleabihf
+      - run: file target/armv7-unknown-linux-musleabihf/release/readstats
+      - uses: actions/upload-artifact@v4
+        with:
+          name: readstats-armv7-diagnostic
+          path: target/armv7-unknown-linux-musleabihf/release/readstats
