@@ -1,0 +1,12 @@
+/target/
+.DS_Store
+/recordings/
+*.jsonl
+*.sqlite*
+*.epub
+*.log
+.env
+/probe/target/
+
+__pycache__/
+wifi.url
